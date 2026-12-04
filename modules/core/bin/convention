@@ -201,7 +201,7 @@ module Convention
   #   - Links inside the moved change are rebased, since it now sits one folder deeper.
   #   - The checks run: openspec validate, docs:check, check-diagrams, check-links.
   # Left to the agent, and printed: the limitations the change moved (update or remove them),
-  # and the change's diagrams that no feature's diagrams/ has a copy of.
+  # the change's diagrams that no feature's diagrams/ has a copy of, and its architecture.mmd to fold into docs/architecture/.
   class Archive
     DOCS = [ "AGENTS.md", "openspec/**/*.md", "docs/**/*.md" ].freeze
     LINK = /\]\(([^)\s]+)\)/
@@ -240,7 +240,7 @@ module Convention
     def uncopied_diagrams
       copied = Dir.glob("openspec/specs/**/diagrams/*.mmd").map { |path| File.basename(path) }
       Dir.glob(@change.join("diagrams/*.mmd").to_s).map { |path| File.basename(path) }
-         .reject { |name| name == "data-model.mmd" || name == "files.mmd" || name.end_with?("-screen.mmd") }
+         .reject { |name| name == "data-model.mmd" || name == "files.mmd" || name == "architecture.mmd" || name.end_with?("-screen.mmd") }
          .reject { |name| copied.include?(name) }.sort
     end
 
@@ -360,6 +360,9 @@ module Convention
       done = settled[:fixed] + settled[:done] + settled[:limitations].map(&:first)
       if done.any?
         todo << "If AGENTS.md names an external board, move these items' cards to 'Hecho' with a summary and the commit hash: #{done.map { "\"#{_1}\"" }.join(", ")}."
+      end
+      if @archived.join("diagrams/architecture.mmd").exist?
+        todo << "#{@archived}/diagrams/architecture.mmd: fold what was built into docs/architecture/, implemented now rather than planned."
       end
       uncopied.each do |name|
         todo << "#{@archived}/diagrams/#{name} has no copy in a feature's diagrams/: copy it if it shows how the feature now works, and link it from implementation.md."

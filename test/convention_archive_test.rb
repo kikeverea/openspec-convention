@@ -89,6 +89,15 @@ class ConventionArchiveTest < Minitest::Test
     refute_includes output, "data-model.mmd has no copy"
   end
 
+  def test_architecture_diagram_is_folded_into_docs_architecture
+    write "openspec/changes/split-tabs/diagrams/architecture.mmd", "%% The payment job\nflowchart TD\n  A --> B\n"
+    output, status = archive("split-tabs")
+    assert status.success?, output
+
+    assert_includes output, "diagrams/architecture.mmd: fold what was built into docs/architecture/"
+    refute_includes output, "architecture.mmd has no copy"
+  end
+
   def test_notes_an_empty_working_on
     write "docs/backlog.md", <<~MD
       ## Working on

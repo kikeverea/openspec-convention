@@ -77,7 +77,7 @@ The rules live where an agent needs them: always-on rules in `CONVENTION.md`, st
 - *Proposal:* ask before guessing at behavior; a fix stays small; add the change's Working on lines; questions about new work stay in the change.
 - *Specs:* what a requirement may rest on; tests from before OpenSpec; specs written from code; correcting specs.
 - *Design:* decisions live here; name each model's owner; measurements.
-- *Diagrams:* one file per view with a caption; which views; a small fix needs only `files.mmd`; no `direction LR` or `note`; layout notes in the caption; erDiagram only.
+- *Diagrams:* one file per view with a caption; which views (`architecture.mmd` for a change to the components, folded into `docs/architecture/` on archive); a small fix needs only `files.mmd`; no `direction LR` or `note`; layout notes in the caption; erDiagram only.
 - *Tasks:* documentation in each group; the feature page and model page skeletons; the verification task and its checklist.
 - *Apply:* "decided during apply"; archive with `bin/convention archive`.
 
@@ -86,4 +86,4 @@ The rules live where an agent needs them: always-on rules in `CONVENTION.md`, st
 - `bin/check-links`: every relative link resolves; Working on and Next lines find their titles.
 - `bin/rails docs:models` / `docs:check`: generated docs current and never hand-edited; one page per model at its path; the format changes only in the generator (its header says so).
 - `bin/convention check`: copies stay in step; edits go upstream.
-- `bin/convention archive <change>`: Working on lines and the bugs and cleanups they name come off; links follow the change to the archive (delta-spec links go to the main spec); links inside the change are rebased; the checks run; the limitations it moved and the diagrams not yet copied are listed for the agent.
+- `bin/convention archive <change>`: Working on lines and the bugs and cleanups they name come off; links follow the change to the archive (delta-spec links go to the main spec); links inside the change are rebased; the checks run; the limitations it moved, the diagrams not yet copied and an `architecture.mmd` to fold into `docs/architecture/` are listed for the agent.

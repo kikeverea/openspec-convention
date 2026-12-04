@@ -279,6 +279,13 @@ artifacts:
         names without explanations (meanings belong in design.md). Read
         existing models from the code or their model pages so they're
         accurate.
+      - `architecture.mmd`: when the change adds, removes or rewires a
+        component (a service, job, queue, external integration or device),
+        the slice of the project's `docs/architecture/` diagram it touches,
+        in that diagram's style, with the components it connects to. Mark
+        new components `:::new`, changed ones `:::changed`, untouched existing
+        ones `:::existing`, with classDef styles at the end. On archive it is
+        folded into `docs/architecture/`, not copied into a feature.
       - `<thing>-lifecycle.mmd`: a stateDiagram-v2 per stateful model or record
         (states, transitions, what triggers each).
       - `<path>-flow.mmd`: a sequenceDiagram per main path, from the user's
